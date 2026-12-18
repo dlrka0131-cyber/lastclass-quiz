@@ -12,7 +12,7 @@
     mouse: sv(`<path d="M100 42 C100 18 140 30 150 16 S176 10 188 22" fill="none" stroke="${I}" stroke-width="5"/>
       <circle cx="72" cy="52" r="14" fill="#f7b6c2" stroke="${I}" stroke-width="5"/><circle cx="128" cy="52" r="14" fill="#f7b6c2" stroke="${I}" stroke-width="5"/>
       <ellipse cx="100" cy="98" rx="40" ry="54" fill="${S}" stroke="${I}" stroke-width="5"/><path d="M100 44 V88 M60 88 H140" stroke="${I}" stroke-width="5"/>
-      <rect x="95" y="58" width="10" height="18" rx="5" fill="${I}"/>${t(160, 150, 15, '꼬리 = 선', R)}`),
+      <rect x="95" y="58" width="10" height="18" rx="5" fill="${I}"/>`),
     bug: sv(`<rect x="10" y="20" width="80" height="10" rx="5" fill="#cfd6e2"/><rect x="10" y="40" width="60" height="10" rx="5" fill="#cfd6e2"/><rect x="10" y="60" width="70" height="10" rx="5" fill="${R}" opacity=".6"/><rect x="10" y="80" width="50" height="10" rx="5" fill="#cfd6e2"/>
       ${bugBody(140, 90, 1)}${t(45, 120, 16, '오류!', R)}`),
     debug: sv(`${bugBody(78, 74, .55)}<circle cx="80" cy="72" r="46" fill="${W}" fill-opacity=".35" stroke="${I}" stroke-width="8"/><line x1="114" y1="106" x2="160" y2="150" stroke="${I}" stroke-width="16"/>

@@ -43,7 +43,7 @@
 // 퀴즈에 나오는 낱말 예습 (word, 읽는 법, 뜻, 기억 요령)
 const K = w => '<span class="key">' + w + '</span>';
 const HIGH = [
-  ['마우스', 'mouse = 쥐', '책상 위에서 손으로 움직이는 도구예요. 생김새가 <b>쥐</b>를 닮아서 이런 이름이 붙었어요.', '쥐의 꼬리 = 마우스의 <b>선</b>, 쥐를 잡는 동물 = 고양이!'],
+  ['마우스', 'mouse = 쥐', '책상 위에서 손으로 움직이는 도구예요. 생김새가 <b>쥐</b>를 닮아서 이런 이름이 붙었어요.', '쥐가 좋아하는 음식 = 치즈, 쥐를 잡는 동물 = 고양이!'],
   ['버그', 'bug = 벌레', '프로그램이 생각대로 움직이지 않는 <b>오류</b>를 버그라고 불러요.', '옛날 컴퓨터 안에 진짜 나방이 들어가서 고장 난 일이 있었대요'],
   ['디버깅', 'debugging', '숨어 있는 <b>버그를 찾아서 고치는 일</b>이에요. 코딩하는 사람들이 매일 하는 일이죠!', '버그를 없앤다 → 디-버그-ing'],
   ['바이러스', 'virus', '컴퓨터를 아프게 하는 <b>나쁜 프로그램</b>이에요. 감기처럼 다른 컴퓨터로 옮기도 해요.', '사람 감기도 바이러스, 컴퓨터 감기도 바이러스'],
@@ -54,7 +54,6 @@ const HIGH = [
   ['인터넷', 'inter + net', '전 세계 컴퓨터가 <b>그물</b>처럼 서로 연결된 것이에요. net는 그물이라는 뜻이에요.', '물고기 잡는 그물 = 넷(net)'],
   ['웹', 'web = 거미줄', '인터넷 페이지들이 <b>거미줄</b>처럼 서로 이어져 있어서 웹이라고 해요.', '주소 앞의 www = World Wide Web(전 세계 거미줄)'],
   ['클라우드', 'cloud = 구름', '내 사진과 파일을 <b>인터넷 저장소</b>에 올려 두는 거예요. 어디서든 꺼내 볼 수 있어요.', '하늘 위 구름 속에 보관한다고 생각해요'],
-  ['다운로드', 'down + load', '인터넷에 있는 파일을 내 컴퓨터로 <b>내려받는 것</b>이에요. 반대로 올리는 건 업로드!', 'down = 아래로, up = 위로'],
   ['QR코드', '큐알 코드', '까만 네모 무늬 그림이에요. 휴대폰 카메라로 찍으면 <b>사이트로 바로 가요</b>.', '네모 무늬 = 주소가 숨어 있는 그림'],
   ['단축키', K('Ctrl') + ' + 알파벳', K('Ctrl') + K('C') + ' 복사 &nbsp; ' + K('Ctrl') + K('V') + ' 붙여넣기 &nbsp; ' + K('Ctrl') + K('Z') + ' 되돌리기', 'C = Copy(복사), Z = 실수했을 때 되돌리기'],
   ['Home 키', K('Home'), '누르면 글을 쓰는 곳이 <b>줄의 맨 앞</b>으로 가요. End 키는 맨 끝으로!', 'Home = 집, 출발한 곳으로 돌아가요'],
@@ -78,7 +77,7 @@ const LOW = [
   ['블록 코딩', '엔트리 · 레고처럼', '레고처럼 <b>블록을 끼워 맞추며</b> 코딩하는 거예요. 우리가 수업에서 한 것!', '블록을 끼우면 프로그램이 돼요']
 ];
 
-const HIGH_ART = ['mouse','bug','debug','virus','vaccine','chip','binary','window','net','web','cloud','download','qr','shortcut','home','dino','algo'];
+const HIGH_ART = ['mouse','bug','debug','virus','vaccine','chip','binary','window','net','web','cloud','qr','shortcut','home','dino','algo'];
 const LOW_ART = ['mouse','mousepad','keyboard','space','enter','monitor','sound','notebook','paint','trash','password','dino','turtle','block'];
 const g = new URLSearchParams(location.search).get('g');
 const deck = document.getElementById('deck');
