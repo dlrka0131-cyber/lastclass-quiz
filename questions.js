@@ -99,5 +99,5 @@ window.QUIZ.find = function (id) {
 window.QUIZ.isRight = function (item, text, extra) {
   const t = window.QUIZ.norm(text);
   if (!t) return false;
-  return item.a.some(a => window.QUIZ.norm(a) === t) || (extra || []).indexOf(t) >= 0;
+  return window.QUIZ.norm(item.a[0]) === t; // 힌트 글자 수와 같은 정답 하나만 인정
 };
