@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코딩 넌센스 퀴즈 · 참여 방법</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { overflow: hidden; }
+  .deck { position: relative; z-index: 1; height: 100vh; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 4vh 6vw; text-align: center; }
+  .slide.on { display: flex; animation: up .4s; }
+  @keyframes up { from { opacity: 0; transform: translateY(20px); } }
+  .k { font-family: 'POP', sans-serif; color: var(--gold); font-size: 3.2vw; margin-bottom: 1.5vh; }
+  h2 { font-family: 'POP', sans-serif; font-weight: normal; color: #fff; font-size: 5.2vw; margin: 0 0 3vh; line-height: 1.25; word-break: keep-all; }
+  h2 b { color: var(--gold); font-weight: normal; }
+  .big { font-family: 'POP', sans-serif; font-size: 8vw; color: #fff; line-height: 1.1; }
+  p.t { color: #dbe6f6; font-size: 2.4vw; font-weight: 700; margin: 1vh 0; word-break: keep-all; }
+  .panel { background: var(--cream); border-radius: 2vw; padding: 3vh 3vw; box-shadow: 0 10px 0 rgba(0,0,0,.18); max-width: 70vw; }
+  .url { font-family: 'POP', sans-serif; font-size: 3.6vw; color: var(--red); word-break: break-all; }
+  .mini { display: flex; gap: 2vw; justify-content: center; }
+  .mini .b { font-family: 'POP', sans-serif; color: #fff; font-size: 3.4vw; border-radius: 1.6vw; padding: 3vh 4vw; }
+  .q { font-family: 'POP', sans-serif; font-size: 3.4vw; color: var(--ink); margin-bottom: 2vh; }
+  .hint { font-weight: 800; font-size: 2vw; color: var(--muted); margin-bottom: 2vh; }
+  .hint span { display: inline-block; width: 2.6vw; height: 2.6vw; border: 3px solid #d9cdb6; border-radius: .6vw; background: #fff; margin: 0 .3vw; vertical-align: middle; }
+  .bar { height: 1.6vh; background: #eadfca; border-radius: 99px; overflow: hidden; margin: 0 auto 2vh; width: 40vw; }
+  .bar i { display: block; height: 100%; width: 60%; background: var(--green); }
+  .inp { font-weight: 800; font-size: 2.6vw; border: 4px solid var(--green); border-radius: 1.2vw; padding: 1.4vh 2vw; background: #fff; width: 36vw; margin: 0 auto; color: var(--ink); }
+  .ok { font-family: 'POP', sans-serif; color: var(--green); font-size: 2.6vw; margin-top: 2vh; }
+  .rules { text-align: left; font-size: 2.5vw; font-weight: 800; color: var(--ink); line-height: 1.9; }
+  .rules em { font-style: normal; color: var(--red); }
+  .tiers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2vh 2vw; }
+  .tiers .tier { font-size: 3vw; padding: 1.4vh 2.4vw; justify-content: center; }
+  .tiers .tier svg { width: 2.4vw; height: 2.4vw; }
+  .nav { position: fixed; bottom: 2vh; left: 0; right: 0; text-align: center; z-index: 2; color: #9fb2cf; font-weight: 700; font-size: 1.4vw; }
+  .dots i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.25); margin: 0 4px; }
+  .dots i.on { background: var(--gold); }
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="deck" id="deck">
+
+  <section class="slide">
+    <div class="k">2026 종강 이벤트</div>
+    <div class="big">코딩 <span style="color:var(--gold)">넌센스</span> 퀴즈</div>
+    <p class="t" style="margin-top:4vh">맞힌 만큼 점수가 쌓이고, 등급에 따라 과자를 받아요!</p>
+  </section>
+
+  <section class="slide">
+    <div class="k">1단계</div>
+    <h2>컴퓨터에서 이 주소로 들어와요</h2>
+    <div class="panel"><div class="url">dlrka0131-cyber.github.io/lastclass-quiz</div></div>
+  </section>
+
+  <section class="slide">
+    <div class="k">2단계</div>
+    <h2>내 학년을 고르고, <b>이름</b>을 써요</h2>
+    <div class="mini">
+      <div class="b" style="background:var(--green);box-shadow:0 8px 0 #1f7049">저학년</div>
+      <div class="b" style="background:var(--red);box-shadow:0 8px 0 #a8303a">고학년</div>
+    </div>
+    <p class="t" style="margin-top:4vh">"입장 완료!"가 뜨면 선생님이 시작할 때까지 기다려요</p>
+  </section>
+
+  <section class="slide">
+    <div class="k">3단계</div>
+    <h2>문제를 보고 <b>정답을 쓰고 Enter!</b></h2>
+    <div class="panel" style="width:60vw">
+      <div class="q">컴퓨터가 제일 무서워하는 동물은?</div>
+      <div class="hint">힌트 <span></span><span></span><span></span> 3글자</div>
+      <div class="bar"><i></i></div>
+      <div class="inp">고양이</div>
+      <div class="ok">정답! +170점</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="k">잘 보세요</div>
+    <h2>네모 칸 수 = <b>정답 글자 수</b></h2>
+    <div class="panel"><div class="rules">
+      □□□ 3글자 → <em>고양이</em><br>
+      □ 1글자 → <em>쥐</em><br>
+      틀려도 괜찮아요! 시간 안에 몇 번이든 다시 써요
+    </div></div>
+  </section>
+
+  <section class="slide">
+    <div class="k">점수 규칙</div>
+    <h2>빨리 맞힐수록 <b>점수가 더 커요</b></h2>
+    <div class="panel"><div class="rules">
+      한 문제에 <em>30초</em> — 다 맞혀도 30초가 끝나야 넘어가요<br>
+      맞히면 <em>100점</em> + 빠르기 보너스 최대 <em>100점</em><br>
+      마지막 3문제는 <em>점수 2배!</em> 끝까지 역전할 수 있어요
+    </div></div>
+  </section>
+
+  <section class="slide">
+    <div class="k">마지막에</div>
+    <h2>점수에 따라 <b>등급</b>이 나와요</h2>
+    <div class="tiers" id="tiers"></div>
+    <p class="t" style="margin-top:4vh">등급마다 받는 과자가 달라요. 모두 받아요!</p>
+  </section>
+
+  <section class="slide">
+    <div class="k">약속</div>
+    <h2>우리의 퀴즈 약속</h2>
+    <div class="panel"><div class="rules">
+      키보드는 <em>살살</em> 눌러요<br>
+      정답을 <em>소리 내어 말하지 않아요</em> (친구 점수가 날아가요!)<br>
+      화면이 안 바뀌면 손 들고 선생님을 불러요
+    </div></div>
+  </section>
+
+  <section class="slide">
+    <div class="big">준비됐나요?</div>
+    <p class="t" style="margin-top:4vh">주소로 들어와서 이름을 쓰고 기다려요!</p>
+    <div class="panel" style="margin-top:3vh"><div class="url">dlrka0131-cyber.github.io/lastclass-quiz</div></div>
+  </section>
+</div>
+<div class="nav"><div class="dots" id="dots"></div>← → 키 또는 클릭으로 넘겨요</div>
+
+<script src="questions.js"></script>
+<script src="ui.js"></script>
+<script>
+  UI.snow(document.getElementById('snow'));
+  document.getElementById('tiers').innerHTML = QUIZ.tiers.map((t, k) => UI.tier(k)).join('');
+  const S = [...document.querySelectorAll('.slide')], dots = document.getElementById('dots');
+  let i = 0;
+  dots.innerHTML = S.map(() => '<i></i>').join('');
+  function go(n) { i = Math.max(0, Math.min(S.length - 1, n)); S.forEach((s, k) => s.classList.toggle('on', k === i)); [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i)); }
+  addEventListener('keydown', e => { if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) go(i + 1); if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) go(i - 1); });
+  addEventListener('click', e => go(e.clientX < innerWidth / 3 ? i - 1 : i + 1));
+  go(0);
+</script>
+</body>
+</html>
