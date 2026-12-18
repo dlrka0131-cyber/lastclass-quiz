@@ -15,6 +15,8 @@
   .qno { font-family: 'POP', sans-serif; color: var(--red); font-size: 28px; text-align: center; }
   .double { display: inline-block; background: var(--gold); color: #3a2a00; border-radius: 999px; padding: 4px 16px; font-size: 20px; margin-left: 8px; }
   .qtext { font-family: 'POP', sans-serif; font-size: 44px; line-height: 1.35; text-align: center; margin: 16px 0 22px; word-break: keep-all; }
+  .hint { text-align: center; margin: -6px 0 20px; font-weight: 800; font-size: 22px; color: var(--muted); }
+  .hint span { display: inline-block; width: 34px; height: 34px; border: 3px solid #d9cdb6; border-radius: 8px; background: #fff; margin: 0 3px; vertical-align: middle; }
   .clockrow { display: flex; align-items: center; gap: 14px; max-width: 680px; margin: 0 auto 22px; }
   .timer { flex: 1; height: 16px; background: #eadfca; border-radius: 99px; overflow: hidden; }
   .timer i { display: block; height: 100%; background: var(--green); width: 100%; }
@@ -101,6 +103,7 @@
     <div class="card">
       <div class="qno" id="qno"></div>
       <div class="qtext" id="qtext"></div>
+      <div class="hint" id="hint"></div>
       <div class="clockrow"><div class="timer"><i id="bar"></i></div><div class="secs" id="secs">30</div></div>
       <form class="center" id="form" autocomplete="off">
         <input class="big" id="ans" maxlength="20" placeholder="정답을 쓰고 Enter!">
@@ -259,6 +262,8 @@
         lastKey = key; $('ans').value = ''; $('qmsg').textContent = ''; $('qmsg').className = 'msg';
         $('qno').innerHTML = '문제 ' + (st.i + 1) + ' / ' + n + dbl;
         $('qtext').textContent = item.q;
+        const len = Array.from(item.a[0].replace(/\s/g, '')).length;
+        $('hint').innerHTML = '힌트 ' + '<span></span>'.repeat(len) + ' ' + len + '글자';
         show('s-q');
         $('form').classList.toggle('hide', teacher);
         if (!teacher && !solved[qid]) setTimeout(() => $('ans').focus(), 30);
