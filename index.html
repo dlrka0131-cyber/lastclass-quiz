@@ -334,7 +334,7 @@
     const u = $('t-user').value.trim().toLowerCase().replace(/\s+/g, '_');
     auth.signInWithEmailAndPassword(u + '@turtle-coding.local', $('t-pw').value)
       .then(() => { $('t-pw').value = ''; $('login').classList.add('hide'); })
-      .catch(e => { console.error(e); $('t-msg').textContent = '이름이나 비밀번호가 맞지 않아요'; });
+      .catch(e => { console.error(e); const c = e.code || ''; $('t-msg').textContent = /password|credential|user-not-found|invalid-email/.test(c) ? '이름이나 비밀번호가 맞지 않아요' : /too-many/.test(c) ? '여러 번 틀려서 잠깐 막혔어요. 몇 분 뒤에 다시 해요' : '로그인 서버에 연결하지 못했어요 (' + c + ')'; });
   };
   auth.onAuthStateChanged(u => {
     teacher = !!u;
