@@ -198,15 +198,24 @@
     try { solved = JSON.parse(localStorage.getItem(keyOf() + '_ok') || '{}'); } catch (e) { solved = {}; }
     if (me) syncMe();
   }
+  // 방금 찍은 서버 시각을 읽어 시계 차이 계산 (바로 읽으면 빈 값일 때가 있어 다시 읽음)
+  async function readOffset(ref, field, a) {
+    for (let k = 0; k < 8; k++) {
+      const d = await ref.get({ source: 'server' }), b = Date.now(), v = XQ.ms((d.data() || {})[field]);
+      if (v > 1e12) { const off = v - (a + b) / 2; return { off: Math.abs(off) < 432e5 ? off : 0, data: d.data() }; }
+      await new Promise(r => setTimeout(r, 300));
+    }
+    return { off: 0, data: null };
+  }
   // 내 문서에 서버 시각을 찍어서 이 컴퓨터 시계가 얼마나 틀렸는지 재기
   async function syncMe(first) {
     const ref = XQ.room(roomId).collection('players').doc(me.pid);
     const a = Date.now();
     if (first) await ref.set({ name: me.name, game: R.game, joined: XQ.ts(), ping: XQ.ts(), s: 0, c: 0, t: 0 });
     else await ref.update({ ping: XQ.ts() });
-    const d = await ref.get({ source: 'server' }), b = Date.now();
-    const x = d.data();
-    offset = XQ.ms(x.ping) - (a + b) / 2;
+    const r = await readOffset(ref, 'ping', a);
+    offset = r.off;
+    const x = r.data || (await ref.get()).data() || {};
     mine = { s: x.s || 0, c: x.c || 0, t: x.t || 0 };
   }
 
@@ -349,8 +358,7 @@
     try {
       const ref = XQ.room(roomId), a = Date.now();
       await ref.set({ tping: XQ.ts() }, { merge: true });
-      const d = await ref.get({ source: 'server' }), b = Date.now();
-      offset = XQ.ms(d.data().tping) - (a + b) / 2;
+      offset = (await readOffset(ref, 'tping', a)).off;
     } catch (e) { console.error(e); }
   }
   let watching = '';
