@@ -6,12 +6,26 @@
 <title>코딩 넌센스 퀴즈</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 760px; margin: 0 auto; }
-  .pick button { font-family: 'POP', sans-serif; font-size: 44px; color: #fff; border: 0; border-radius: 28px; padding: 46px 10px; cursor: pointer; }
-  .pick .low { background: var(--green); box-shadow: 0 8px 0 #1f7049; }
-  .pick .high { background: var(--red); box-shadow: 0 8px 0 #a8303a; }
-  .pick small { display: block; font-family: 'Pretendard'; font-size: 20px; font-weight: 700; opacity: .9; margin-top: 8px; }
-  .me { position: fixed; top: 14px; right: 18px; z-index: 3; background: rgba(255,255,255,.14); color: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 18px; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 780px; margin: 8px auto 0; }
+  .pick button { --c: #2f9e6a; --d: #1f7049; position: relative; overflow: hidden; font-family: 'POP', sans-serif; font-size: 50px; color: #fff; border: 0; border-radius: 30px; padding: 64px 10px 46px; cursor: pointer;
+    background: radial-gradient(circle at 20% 30%, rgba(255,255,255,.16) 0 4px, transparent 5px) 0 0/46px 46px, radial-gradient(circle at 70% 75%, rgba(255,255,255,.12) 0 3px, transparent 4px) 0 0/38px 38px, linear-gradient(160deg, color-mix(in srgb, var(--c) 82%, #fff), var(--c));
+    box-shadow: 0 10px 0 var(--d), 0 26px 40px rgba(0,0,0,.32); transition: transform .15s, box-shadow .15s; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
+  .pick button:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 15px 0 var(--d), 0 32px 46px rgba(0,0,0,.36); }
+  .pick button:active { transform: translateY(4px); box-shadow: 0 5px 0 var(--d), 0 14px 26px rgba(0,0,0,.3); }
+  .pick .low { --c: #2f9e6a; --d: #1d6b47; }
+  .pick .high { --c: #e2484f; --d: #a32f37; }
+  .pick button::before { content: ''; position: absolute; top: 0; bottom: 0; left: 15%; width: 26px; background: linear-gradient(90deg, #e9a800, #ffd447 45%, #e9a800); box-shadow: 0 0 0 3px rgba(0,0,0,.06); }
+  .pick .bow { position: absolute; left: calc(15% + 13px); top: 10px; width: 78px; transform: translateX(-50%); }
+  .pick b { position: relative; display: block; font-weight: normal; }
+  .pick small { position: relative; display: inline-block; font-family: 'Pretendard'; font-size: 19px; font-weight: 800; margin-top: 14px; padding: 6px 18px; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--d); text-shadow: none; }
+  .namebox { position: relative; max-width: 600px; margin: 10px auto 0; padding: 44px 40px 32px; overflow: hidden; }
+  .namebox::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: repeating-linear-gradient(-45deg, var(--red) 0 16px, #fff 16px 32px); }
+  .namebox .grade { display: inline-block; font-weight: 900; font-size: 18px; color: #fff; border-radius: 999px; padding: 5px 16px; margin-bottom: 12px; }
+  .namebox h2 { font-family: 'POP', sans-serif; font-weight: normal; font-size: 38px; margin: 0 0 6px; }
+  .namebox p { margin: 0 0 22px; color: var(--muted); font-weight: 700; font-size: 18px; }
+  .namebox input.big { background: #fff; border: 3px solid #eadfca; border-radius: 20px; box-shadow: inset 0 3px 0 rgba(0,0,0,.05); font-size: 34px; text-align: center; padding: 18px 20px; transition: border-color .15s, box-shadow .15s; }
+  .namebox input.big:focus { border-color: var(--green); box-shadow: 0 0 0 6px rgba(47,158,106,.18); }
+  .namebox .row { justify-content: center; gap: 14px; }
   .qno { font-family: 'POP', sans-serif; color: var(--red); font-size: 28px; text-align: center; }
   .double { display: inline-block; background: var(--gold); color: #3a2a00; border-radius: 999px; padding: 4px 16px; font-size: 20px; margin-left: 8px; }
   .qtext { font-family: 'POP', sans-serif; font-size: 44px; line-height: 1.35; text-align: center; margin: 16px 0 22px; word-break: keep-all; }
@@ -60,7 +74,7 @@
 <div class="me hide" id="me"></div>
 <div class="wrap">
   <h1 class="title pop">코딩 <b>넌센스</b> 퀴즈</h1>
-  <p class="sub">2026 종강 기념 · 맞힐수록 점수가 쑥쑥!</p>
+  <p class="sub">종강 파티 · 맞힐수록 점수가 쑥쑥!</p>
 
   <!-- 선생님 조종판 -->
   <div class="t-panel hide" id="t-panel">
@@ -78,8 +92,8 @@
   <!-- 1. 학년 고르기 -->
   <section id="s-pick">
     <div class="pick">
-      <button class="low" data-room="low">저학년<small>1 ~ 2학년</small></button>
-      <button class="high" data-room="high">고학년<small>3 ~ 6학년</small></button>
+      <button class="low" data-room="low"><svg class="bow" viewBox="0 0 80 50"><path d="M40 26 C26 4 6 6 8 20 C10 34 30 30 40 26 Z" fill="#ffd447" stroke="#c98f00" stroke-width="3"/><path d="M40 26 C54 4 74 6 72 20 C70 34 50 30 40 26 Z" fill="#ffd447" stroke="#c98f00" stroke-width="3"/><path d="M36 28 L28 48 M44 28 L52 48" stroke="#e9a800" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="26" r="8" fill="#e9a800" stroke="#c98f00" stroke-width="3"/></svg><b>저학년</b><small>1 ~ 2학년</small></button>
+      <button class="high" data-room="high"><svg class="bow" viewBox="0 0 80 50"><path d="M40 26 C26 4 6 6 8 20 C10 34 30 30 40 26 Z" fill="#ffd447" stroke="#c98f00" stroke-width="3"/><path d="M40 26 C54 4 74 6 72 20 C70 34 50 30 40 26 Z" fill="#ffd447" stroke="#c98f00" stroke-width="3"/><path d="M36 28 L28 48 M44 28 L52 48" stroke="#e9a800" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="26" r="8" fill="#e9a800" stroke="#c98f00" stroke-width="3"/></svg><b>고학년</b><small>3 ~ 6학년</small></button>
     </div>
     <div class="speed">
       <div class="sp-t pop">빨리 맞힐수록 점수가 <b>더 많아요!</b></div>
@@ -90,11 +104,13 @@
 
   <!-- 2. 이름 쓰기 -->
   <section id="s-name" class="hide">
-    <div class="card center">
-      <div class="pop" style="font-size:32px;margin-bottom:18px">이름을 써 주세요</div>
-      <input class="big" id="name" maxlength="10" placeholder="예) 김하은" autocomplete="off">
+    <div class="card center namebox">
+      <span class="grade" id="name-grade"></span>
+      <h2>이름을 써 주세요</h2>
+      <p>내 진짜 이름을 쓰고 입장해요</p>
+      <input class="big" id="name" maxlength="10" autocomplete="off">
       <div class="msg no" id="name-msg"></div>
-      <div class="row" style="margin-top:10px">
+      <div class="row" style="margin-top:6px">
         <button class="btn gray" id="back">학년 다시 고르기</button>
         <button class="btn green" id="join">입장하기</button>
       </div>
@@ -205,7 +221,7 @@
 
   function listen() {
     if (unsub) unsub();
-    show('s-name'); $('name-msg').textContent = '';
+    show('s-name'); $('name-msg').textContent = ''; $('name-grade').textContent = roomId === 'low' ? '저학년 · 1~2학년' : '고학년 · 3~6학년'; $('name-grade').style.background = roomId === 'low' ? 'var(--green)' : 'var(--red)';
     unsub = XQ.room(roomId).onSnapshot(s => {
       const prev = R && R.game;
       R = s.exists ? s.data() : null;
