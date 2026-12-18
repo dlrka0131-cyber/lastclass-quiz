@@ -169,7 +169,7 @@
   UI.snow($('snow'));
 
   let roomId = null, R = null, me = null, unsub = null, offset = 0, teacher = false;
-  let mine = { s: 0, c: 0, t: 0 }, solved = {}, lastKey = '', endDone = '', tPlayers = [], tUnsub = null;
+  let flashUntil = 0, mine = { s: 0, c: 0, t: 0 }, solved = {}, lastKey = '', endDone = '', tPlayers = [], tUnsub = null;
   const SECTIONS = ['s-pick', 's-name', 's-wait', 's-ready', 's-q', 's-rev', 's-end'];
   function show(id) { SECTIONS.forEach(s => $(s).classList.toggle('hide', s !== id)); }
   const now = () => Date.now() + offset;
@@ -269,7 +269,7 @@
         if (!teacher && !solved[qid]) setTimeout(() => $('ans').focus(), 30);
       }
       show('s-q');
-      if (solved[qid]) { $('ans').disabled = true; $('qmsg').textContent = '정답! 시간이 끝날 때까지 기다려요'; $('qmsg').className = 'msg ok'; }
+      if (solved[qid]) { $('ans').disabled = true; if (Date.now() > flashUntil) { $('qmsg').textContent = '정답! 시간이 끝날 때까지 기다려요'; $('qmsg').className = 'msg ok'; } }
       else $('ans').disabled = false;
       const left = Math.max(0, st.left), r = left / Q.seconds;
       $('bar').style.width = (r * 100) + '%';
@@ -306,8 +306,7 @@
       XQ.room(roomId).collection('players').doc(me.pid).update({ s: mine.s, c: mine.c, t: mine.t })
         .catch(err => console.error(err));
       $('ans').disabled = true;
-      $('qmsg').textContent = '정답! +' + pts + '점'; $('qmsg').className = 'msg ok';
-      setTimeout(() => { if (solved[qid]) $('qmsg').textContent = '정답! 시간이 끝날 때까지 기다려요'; }, 1500);
+      $('qmsg').textContent = '정답! +' + pts + '점'; $('qmsg').className = 'msg ok'; flashUntil = Date.now() + 2500;
     } else {
       $('qmsg').textContent = '땡! 다시 써 봐요'; $('qmsg').className = 'msg no';
       $('ans').classList.remove('shake'); void $('ans').offsetWidth; $('ans').classList.add('shake');
