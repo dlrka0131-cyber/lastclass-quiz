@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코딩 낱말 예습</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { overflow: hidden; }
+  .deck { position: relative; z-index: 1; height: 100vh; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 4vh 6vw; text-align: center; }
+  .slide.on { display: flex; animation: up .4s; }
+  @keyframes up { from { opacity: 0; transform: translateY(20px); } }
+  .no { font-family: 'POP', sans-serif; color: #9fb2cf; font-size: 2vw; margin-bottom: 1vh; }
+  .word { font-family: 'POP', sans-serif; font-size: 9vw; color: #fff; line-height: 1.05; text-shadow: 0 6px 0 rgba(0,0,0,.25); }
+  .word small { display: block; font-size: 2.6vw; color: var(--gold); margin-top: 1vh; }
+  .card { background: var(--cream); border-radius: 2vw; padding: 3.5vh 3.5vw; box-shadow: 0 10px 0 rgba(0,0,0,.18); max-width: 72vw; margin-top: 4vh; }
+  .mean { font-size: 2.9vw; font-weight: 800; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+  .mean b { color: var(--red); }
+  .tip { margin-top: 2vh; font-size: 2.2vw; font-weight: 700; color: var(--green); word-break: keep-all; }
+  .tip::before { content: '이렇게 기억해요 · '; color: var(--muted); }
+  .key { display: inline-block; font-family: 'Pretendard'; font-weight: 900; font-size: 3vw; color: var(--ink); background: #fff; border: 3px solid #cfc3ab; border-bottom-width: 8px; border-radius: 1vw; padding: .6vh 1.6vw; margin: 0 .4vw; vertical-align: middle; }
+  .big { font-family: 'POP', sans-serif; font-size: 7vw; color: #fff; line-height: 1.15; }
+  .big b { color: var(--gold); font-weight: normal; }
+  p.t { color: #dbe6f6; font-size: 2.4vw; font-weight: 700; margin: 1vh 0; word-break: keep-all; }
+  .pick { display: flex; gap: 3vw; margin-top: 5vh; }
+  .pick a { font-family: 'POP', sans-serif; font-size: 4vw; color: #fff; text-decoration: none; border-radius: 2vw; padding: 4vh 5vw; }
+  .nav { position: fixed; bottom: 2vh; left: 0; right: 0; text-align: center; z-index: 2; color: #9fb2cf; font-weight: 700; font-size: 1.4vw; }
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="deck" id="deck"></div>
+<div class="nav" id="nav"></div>
+
+<script src="ui.js"></script>
+<script>
+// 퀴즈에 나오는 낱말 예습 (word, 읽는 법, 뜻, 기억 요령)
+const K = w => '<span class="key">' + w + '</span>';
+const HIGH = [
+  ['마우스', 'mouse = 쥐', '책상 위에서 손으로 움직이는 도구예요. 생김새가 <b>쥐</b>를 닮아서 이런 이름이 붙었어요.', '쥐의 꼬리 = 마우스의 <b>선</b>, 쥐를 잡는 동물 = 고양이!'],
+  ['버그', 'bug = 벌레', '프로그램이 생각대로 움직이지 않는 <b>오류</b>를 버그라고 불러요.', '옛날 컴퓨터 안에 진짜 나방이 들어가서 고장 난 일이 있었대요'],
+  ['디버깅', 'debugging', '숨어 있는 <b>버그를 찾아서 고치는 일</b>이에요. 코딩하는 사람들이 매일 하는 일이죠!', '버그를 없앤다 → 디-버그-ing'],
+  ['바이러스', 'virus', '컴퓨터를 아프게 하는 <b>나쁜 프로그램</b>이에요. 감기처럼 다른 컴퓨터로 옮기도 해요.', '사람 감기도 바이러스, 컴퓨터 감기도 바이러스'],
+  ['백신', 'vaccine', '바이러스를 찾아서 막아 주는 <b>지킴이 프로그램</b>이에요.', '우리가 맞는 예방 주사 = 백신, 컴퓨터도 백신을 맞아요'],
+  ['칩', 'chip', '컴퓨터 안에 들어 있는 <b>작고 납작한 부품</b>이에요. 여기서 계산을 해요.', '감자칩처럼 얇고 납작해서 칩!'],
+  ['0과 1', '컴퓨터의 숫자', '컴퓨터는 글자도 그림도 모두 <b>0과 1</b>, 두 숫자만으로 기억해요.', '꺼짐 = 0, 켜짐 = 1'],
+  ['윈도우', 'window = 창문', '컴퓨터를 켜면 나오는 프로그램 이름이에요. 화면에 <b>창</b>이 여러 개 열려서 이런 이름이에요.', '창문 = 윈도우'],
+  ['인터넷', 'inter + net', '전 세계 컴퓨터가 <b>그물</b>처럼 서로 연결된 것이에요. net는 그물이라는 뜻이에요.', '물고기 잡는 그물 = 넷(net)'],
+  ['웹', 'web = 거미줄', '인터넷 페이지들이 <b>거미줄</b>처럼 서로 이어져 있어서 웹이라고 해요.', '주소 앞의 www = World Wide Web(전 세계 거미줄)'],
+  ['클라우드', 'cloud = 구름', '내 사진과 파일을 <b>인터넷 저장소</b>에 올려 두는 거예요. 어디서든 꺼내 볼 수 있어요.', '하늘 위 구름 속에 보관한다고 생각해요'],
+  ['다운로드', 'down + load', '인터넷에 있는 파일을 내 컴퓨터로 <b>내려받는 것</b>이에요. 반대로 올리는 건 업로드!', 'down = 아래로, up = 위로'],
+  ['QR코드', '큐알 코드', '까만 네모 무늬 그림이에요. 휴대폰 카메라로 찍으면 <b>사이트로 바로 가요</b>.', '네모 무늬 = 주소가 숨어 있는 그림'],
+  ['단축키', K('Ctrl') + ' + 알파벳', K('Ctrl') + K('C') + ' 복사 &nbsp; ' + K('Ctrl') + K('V') + ' 붙여넣기 &nbsp; ' + K('Ctrl') + K('Z') + ' 되돌리기', 'C = Copy(복사), Z = 실수했을 때 되돌리기'],
+  ['Home 키', K('Home'), '누르면 글을 쓰는 곳이 <b>줄의 맨 앞</b>으로 가요. End 키는 맨 끝으로!', 'Home = 집, 출발한 곳으로 돌아가요'],
+  ['공룡', '인터넷이 끊기면?', '크롬에서 인터넷이 끊기면 <b>공룡</b>이 나와요. 스페이스바를 누르면 공룡 달리기 게임도 할 수 있어요!', '인터넷 끊김 = 공룡 등장'],
+  ['알고리즘', 'algorithm', '문제를 해결하는 <b>순서</b>를 차근차근 정리한 거예요. 코딩은 알고리즘을 컴퓨터 말로 옮기는 일이에요.', '라면 끓이는 순서도 알고리즘!']
+];
+const LOW = [
+  ['마우스', '쥐를 닮았어요', '손으로 움직여서 화면 속 화살표를 옮기는 도구예요. <b>쥐</b>를 닮아서 마우스라고 해요.', '쥐가 좋아하는 음식은? 치즈! 쥐가 무서워하는 동물은? 고양이!'],
+  ['마우스패드', '마우스 방석', '마우스 밑에 까는 <b>네모난 판</b>이에요. 마우스가 잘 미끄러지게 도와줘요.', '마우스가 깔고 앉는 방석'],
+  ['키보드', '글자 판', '손가락으로 톡톡 눌러서 <b>글자를 쓰는</b> 도구예요.', '키보드에는 화살표 키가 ' + K('↑') + K('↓') + K('←') + K('→') + ' 4개 있어요'],
+  ['스페이스바', K('　　Space　　'), '키보드에서 <b>제일 긴 키</b>예요. 누르면 띄어쓰기가 돼요.', '제일 길고, 제일 많이 누르는 키'],
+  ['엔터', K('Enter'), '누르면 <b>줄이 바뀌어요</b>. 퀴즈에서 정답을 내는 키이기도 해요!', '다 썼으면 엔터!'],
+  ['모니터', '컴퓨터 화면', '그림과 글자가 보이는 <b>네모난 판</b>이에요.', 'TV처럼 생긴 컴퓨터 화면'],
+  ['스피커 · 이어폰', '소리 나오는 곳', '<b>스피커</b>는 모두가 듣게 소리를 내고, <b>이어폰</b>은 귀에 꽂아서 나만 들어요.', '모두 듣기 = 스피커, 나만 듣기 = 이어폰'],
+  ['노트북', 'note = 공책', '접었다 폈다 할 수 있는 <b>들고 다니는 컴퓨터</b>예요. 공책처럼 생겨서 노트북!', '공책 = 노트'],
+  ['그림판', '그림 그리는 프로그램', '컴퓨터로 <b>그림을 그리는</b> 프로그램이에요.', '그림 + 판'],
+  ['휴지통', '컴퓨터 속 쓰레기통', '지운 파일이 모이는 곳이에요. 실수로 지웠으면 여기서 <b>다시 꺼낼 수</b> 있어요.', '진짜 쓰레기통처럼 생긴 그림'],
+  ['비밀번호', '비밀 열쇠', '내 컴퓨터나 게임에 들어갈 때 쓰는 <b>나만 아는 열쇠</b>예요. 친구에게 알려 주면 안 돼요!', '비밀번호는 비밀!'],
+  ['공룡', '인터넷이 끊기면?', '인터넷이 끊기면 화면에 <b>공룡</b>이 나와요. 스페이스바를 누르면 공룡이 점프해요!', '인터넷 끊김 = 공룡 등장'],
+  ['거북이', '느린 컴퓨터', '컴퓨터가 너무 느리면 <b>거북이</b> 같다고 해요.', '느릿느릿 = 거북이'],
+  ['블록 코딩', '엔트리 · 레고처럼', '레고처럼 <b>블록을 끼워 맞추며</b> 코딩하는 거예요. 우리가 수업에서 한 것!', '블록을 끼우면 프로그램이 돼요']
+];
+
+const g = new URLSearchParams(location.search).get('g');
+const deck = document.getElementById('deck');
+let html;
+if (g !== 'low' && g !== 'high') {
+  html = '<section class="slide"><div class="big">코딩 낱말 <b>예습</b></div><p class="t">퀴즈 전에 낱말 뜻을 알아봐요</p>' +
+    '<div class="pick"><a href="?g=low" style="background:var(--green);box-shadow:0 8px 0 #1f7049">저학년</a><a href="?g=high" style="background:var(--red);box-shadow:0 8px 0 #a8303a">고학년</a></div></section>';
+} else {
+  const L = g === 'low' ? LOW : HIGH;
+  html = '<section class="slide"><div class="big">코딩 낱말 <b>예습</b></div><p class="t">' + (g === 'low' ? '저학년' : '고학년') + ' · 낱말 ' + L.length + '개 · 퀴즈에 나와요!</p></section>' +
+    L.map((x, i) => '<section class="slide"><div class="no">' + (i + 1) + ' / ' + L.length + '</div><div class="word">' + x[0] + '<small>' + x[1] + '</small></div>' +
+      '<div class="card"><div class="mean">' + x[2] + '</div><div class="tip">' + x[3] + '</div></div></section>').join('') +
+    '<section class="slide"><div class="big">예습 <b>끝!</b></div><p class="t">이제 퀴즈에서 실력을 보여 줘요</p></section>';
+}
+deck.innerHTML = html;
+UI.snow(document.getElementById('snow'));
+const S = [...document.querySelectorAll('.slide')];
+let i = 0;
+function go(n) { i = Math.max(0, Math.min(S.length - 1, n)); S.forEach((s, k) => s.classList.toggle('on', k === i)); document.getElementById('nav').textContent = (S.length > 1 ? (i + 1) + ' / ' + S.length + ' · ' : '') + '← → 키 또는 클릭으로 넘겨요'; }
+addEventListener('keydown', e => { if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) go(i + 1); if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) go(i - 1); });
+addEventListener('click', e => { if (e.target.closest('a')) return; go(e.clientX < innerWidth / 3 ? i - 1 : i + 1); });
+go(0);
+</script>
+</body>
+</html>
