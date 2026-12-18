@@ -21,7 +21,9 @@
   .timer { flex: 1; height: 16px; background: #eadfca; border-radius: 99px; overflow: hidden; }
   .timer i { display: block; height: 100%; background: var(--green); width: 100%; }
   .secs { font-family: 'POP', sans-serif; font-size: 34px; width: 60px; text-align: right; }
-  .t-ans { text-align: center; font-weight: 800; font-size: 18px; color: #e8e2d8; margin: -12px 0 14px; user-select: none; } /* 선생님만: 정답을 아주 흐리게 */
+  /* 짝꿍이 못 보게: 내가 쓰는 답은 아주 흐린 회색 (깜빡이는 커서는 잘 보이게) */
+  #ans { color: #e6e1d8; caret-color: var(--ink); }
+  #ans::selection { background: #f4f1ec; color: #e6e1d8; }
   .msg { font-family: 'POP', sans-serif; font-size: 30px; text-align: center; min-height: 44px; margin-top: 16px; }
   .ok { color: var(--green); } .no { color: var(--red); }
   .bigstat { font-family: 'POP', sans-serif; font-size: 64px; color: var(--ink); }
@@ -105,7 +107,6 @@
       <div class="qno" id="qno"></div>
       <div class="qtext" id="qtext"></div>
       <div class="hint" id="hint"></div>
-      <div class="t-ans hide" id="t-ans"></div>
       <div class="clockrow"><div class="timer"><i id="bar"></i></div><div class="secs" id="secs">40</div></div>
       <form class="center" id="form" autocomplete="off">
         <input class="big" id="ans" maxlength="20" placeholder="정답을 쓰고 Enter!">
@@ -160,7 +161,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="questions.js?v=5"></script>
+<script src="questions.js?v=6"></script>
 <script src="common.js"></script>
 <script src="ui.js"></script>
 <script>
@@ -271,8 +272,6 @@
         if (!teacher && !solved[qid]) setTimeout(() => $('ans').focus(), 30);
       }
       show('s-q');
-      $('t-ans').textContent = teacher ? '정답: ' + (item.show || item.a[0]) : '';
-      $('t-ans').classList.toggle('hide', !teacher);
       if (solved[qid]) { $('ans').disabled = true; if (Date.now() > flashUntil) { $('qmsg').textContent = '정답! 시간이 끝날 때까지 기다려요'; $('qmsg').className = 'msg ok'; } }
       else $('ans').disabled = false;
       const left = Math.max(0, st.left), r = left / Q.seconds;
