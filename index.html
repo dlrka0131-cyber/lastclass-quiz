@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코딩 넌센스 퀴즈</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 760px; margin: 0 auto; }
+  .pick button { font-family: 'POP', sans-serif; font-size: 44px; color: #fff; border: 0; border-radius: 28px; padding: 46px 10px; cursor: pointer; }
+  .pick .low { background: var(--green); box-shadow: 0 8px 0 #1f7049; }
+  .pick .high { background: var(--red); box-shadow: 0 8px 0 #a8303a; }
+  .pick small { display: block; font-family: 'Pretendard'; font-size: 20px; font-weight: 700; opacity: .9; margin-top: 8px; }
+  .me { position: fixed; top: 14px; right: 18px; z-index: 3; background: rgba(255,255,255,.14); color: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 18px; }
+  .qno { font-family: 'POP', sans-serif; color: var(--red); font-size: 28px; text-align: center; }
+  .double { display: inline-block; background: var(--gold); color: #3a2a00; border-radius: 999px; padding: 4px 16px; font-size: 20px; margin-left: 8px; }
+  .qtext { font-family: 'POP', sans-serif; font-size: 44px; line-height: 1.35; text-align: center; margin: 16px 0 22px; word-break: keep-all; }
+  .clockrow { display: flex; align-items: center; gap: 14px; max-width: 680px; margin: 0 auto 22px; }
+  .timer { flex: 1; height: 16px; background: #eadfca; border-radius: 99px; overflow: hidden; }
+  .timer i { display: block; height: 100%; background: var(--green); width: 100%; }
+  .secs { font-family: 'POP', sans-serif; font-size: 34px; width: 60px; text-align: right; }
+  .msg { font-family: 'POP', sans-serif; font-size: 30px; text-align: center; min-height: 44px; margin-top: 16px; }
+  .ok { color: var(--green); } .no { color: var(--red); }
+  .bigstat { font-family: 'POP', sans-serif; font-size: 64px; color: var(--ink); }
+  .answer { font-family: 'POP', sans-serif; font-size: 60px; color: var(--green); }
+  .count3 { font-family: 'POP', sans-serif; font-size: 140px; color: #fff; text-align: center; text-shadow: 0 6px 0 rgba(0,0,0,.25); }
+  /* 선생님 */
+  .t-btn { position: fixed; right: 14px; bottom: 12px; z-index: 3; background: rgba(255,255,255,.12); color: #c8d6ec; border: 0; border-radius: 999px; padding: 7px 14px; font: 700 14px 'Pretendard'; cursor: pointer; }
+  .t-panel { background: #fff3d6; border: 3px solid var(--gold); border-radius: 20px; padding: 14px 18px; margin-bottom: 18px; }
+  .t-panel .row { justify-content: flex-start; align-items: center; }
+  .t-panel b { font-size: 20px; }
+  .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin-top: 10px; }
+  .overlay { position: fixed; inset: 0; background: rgba(5,12,25,.6); z-index: 5; display: flex; align-items: center; justify-content: center; }
+  .overlay .card { width: 420px; }
+  .overlay input { width: 100%; font: 700 20px 'Pretendard'; padding: 12px 16px; border-radius: 14px; border: 3px solid #d9cdb6; margin-bottom: 10px; }
+  .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; text-align: left; margin-top: 10px; }
+  .tiers .col { background: #fff; border-radius: 18px; padding: 12px; border: 4px solid; }
+  .tiers .col .tier { font-size: 22px; padding: 6px 12px; width: 100%; justify-content: center; }
+  .tiers .col .tier svg { width: 18px; height: 18px; }
+  .tiers .p { font-size: 22px; font-weight: 800; padding: 5px 2px; border-bottom: 2px dotted #eee; display: flex; justify-content: space-between; }
+  .tiers .p small { color: var(--muted); font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="me hide" id="me"></div>
+<div class="wrap">
+  <h1 class="title pop">코딩 <b>넌센스</b> 퀴즈</h1>
+  <p class="sub">2026 종강 기념 · 맞힐수록 점수가 쑥쑥!</p>
+
+  <!-- 선생님 조종판 -->
+  <div class="t-panel hide" id="t-panel">
+    <div class="row">
+      <b>선생님 · <span id="t-room"></span></b>
+      <span id="t-state" style="font-weight:700"></span>
+      <span style="flex:1"></span>
+      <button class="btn small gray" id="t-open">새 퀴즈 열기</button>
+      <button class="btn small green" id="t-start">퀴즈 시작!</button>
+      <button class="btn small gray" id="t-out">나가기</button>
+    </div>
+    <div class="names" id="t-names"></div>
+  </div>
+
+  <!-- 1. 학년 고르기 -->
+  <section id="s-pick">
+    <div class="pick">
+      <button class="low" data-room="low">저학년<small>1 ~ 3학년</small></button>
+      <button class="high" data-room="high">고학년<small>4 ~ 6학년</small></button>
+    </div>
+  </section>
+
+  <!-- 2. 이름 쓰기 -->
+  <section id="s-name" class="hide">
+    <div class="card center">
+      <div class="pop" style="font-size:32px;margin-bottom:18px">이름을 써 주세요</div>
+      <input class="big" id="name" maxlength="10" placeholder="예) 김하은" autocomplete="off">
+      <div class="msg no" id="name-msg"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn gray" id="back">학년 다시 고르기</button>
+        <button class="btn green" id="join">입장하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 기다리기 -->
+  <section id="s-wait" class="hide">
+    <div class="card center">
+      <div class="pop pulse" style="font-size:40px;margin:20px 0" id="wait-title">입장 완료!</div>
+      <div class="muted" style="font-size:22px;font-weight:700" id="wait-sub">선생님이 시작할 때까지 기다려요</div>
+    </div>
+  </section>
+
+  <!-- 4. 카운트다운 -->
+  <section id="s-ready" class="hide">
+    <div class="pop center" style="color:#fff;font-size:36px">곧 시작해요!</div>
+    <div class="count3" id="count3">5</div>
+  </section>
+
+  <!-- 5. 문제 -->
+  <section id="s-q" class="hide">
+    <div class="card">
+      <div class="qno" id="qno"></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="clockrow"><div class="timer"><i id="bar"></i></div><div class="secs" id="secs">30</div></div>
+      <form class="center" id="form" autocomplete="off">
+        <input class="big" id="ans" maxlength="20" placeholder="정답을 쓰고 Enter!">
+      </form>
+      <div class="msg" id="qmsg"></div>
+    </div>
+  </section>
+
+  <!-- 6. 정답 공개 -->
+  <section id="s-rev" class="hide">
+    <div class="card center">
+      <div class="qno" id="rqno"></div>
+      <div class="muted pop" style="font-size:24px;margin-top:8px">정답은</div>
+      <div class="answer" id="rev-ans"></div>
+      <div class="msg" id="rev-me"></div>
+      <div id="rev-score-box">
+        <div style="margin-top:14px" class="muted pop">내 점수</div>
+        <div class="bigstat" id="rev-score">0</div>
+      </div>
+      <div class="muted" style="font-weight:700;margin-top:8px" id="rev-next"></div>
+    </div>
+  </section>
+
+  <!-- 7. 끝 -->
+  <section id="s-end" class="hide">
+    <div class="card center">
+      <div class="pop" style="font-size:32px">퀴즈 끝! 모두 수고했어요</div>
+      <div id="end-mine">
+        <div class="muted pop" style="margin:20px 0 10px;font-size:22px">나의 등급은</div>
+        <div id="end-tier"><span class="muted">계산 중…</span></div>
+        <div class="bigstat" style="margin-top:18px"><span id="end-score">0</span><span style="font-size:30px"> 점</span></div>
+        <div class="muted" style="font-size:20px;font-weight:700;margin-top:6px" id="end-sub"></div>
+      </div>
+      <div id="end-all"></div>
+    </div>
+  </section>
+</div>
+<div class="footer">제작 : 김정이 선생님 · © 2026 lalaclass</div>
+<button class="t-btn" id="t-btn">선생님</button>
+
+<!-- 선생님 로그인 -->
+<div class="overlay hide" id="login">
+  <div class="card">
+    <div class="pop" style="font-size:26px;margin-bottom:12px">선생님 로그인</div>
+    <input id="t-user" value="김정이" placeholder="선생님 이름" autocomplete="off">
+    <input id="t-pw" type="password" placeholder="비밀번호">
+    <div class="muted" style="font-weight:700;margin-bottom:12px" id="t-msg">먼저 진행할 학년을 고른 뒤 로그인해요</div>
+    <div class="row"><button class="btn small gray" id="t-cancel">닫기</button><button class="btn small green" id="t-go">들어가기</button></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="questions.js"></script>
+<script src="common.js"></script>
+<script src="ui.js"></script>
+<script>
+(function () {
+  const Q = window.QUIZ, $ = id => document.getElementById(id);
+  const auth = XQ.app.auth();
+  auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+  UI.snow($('snow'));
+
+  let roomId = null, R = null, me = null, unsub = null, offset = 0, teacher = false;
+  let mine = { s: 0, c: 0, t: 0 }, solved = {}, lastKey = '', endDone = '', tPlayers = [], tUnsub = null;
+  const SECTIONS = ['s-pick', 's-name', 's-wait', 's-ready', 's-q', 's-rev', 's-end'];
+  function show(id) { SECTIONS.forEach(s => $(s).classList.toggle('hide', s !== id)); }
+  const now = () => Date.now() + offset;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const keyOf = () => 'xq_' + roomId + '_' + (R && R.game);
+
+  // ---------- 학년 고르기 ----------
+  document.querySelectorAll('.pick button').forEach(b => b.onclick = () => { roomId = b.dataset.room; listen(); });
+  $('back').onclick = () => { stopAll(); roomId = null; show('s-pick'); };
+  function stopAll() { if (unsub) unsub(); unsub = null; if (tUnsub) tUnsub(); tUnsub = null; R = null; me = null; }
+
+  function listen() {
+    if (unsub) unsub();
+    show('s-name'); $('name-msg').textContent = '';
+    unsub = XQ.room(roomId).onSnapshot(s => {
+      const prev = R && R.game;
+      R = s.exists ? s.data() : null;
+      if (!R || R.game !== prev) onNewGame();
+      if (teacher) watchPlayers();
+      render();
+    }, e => { console.error(e); $('name-msg').textContent = '연결이 안 돼요. 선생님께 알려 주세요.'; });
+  }
+
+  // 새 게임이면 저장해 둔 내 정보 불러오기 (새로고침해도 이어서)
+  function onNewGame() {
+    me = null; mine = { s: 0, c: 0, t: 0 }; solved = {}; endDone = '';
+    if (!R || !R.game || teacher) return;
+    try { me = JSON.parse(localStorage.getItem(keyOf()) || 'null'); } catch (e) { me = null; }
+    try { solved = JSON.parse(localStorage.getItem(keyOf() + '_ok') || '{}'); } catch (e) { solved = {}; }
+    if (me) syncMe();
+  }
+  // 내 문서에 서버 시각을 찍어서 이 컴퓨터 시계가 얼마나 틀렸는지 재기
+  async function syncMe(first) {
+    const ref = XQ.room(roomId).collection('players').doc(me.pid);
+    const a = Date.now();
+    if (first) await ref.set({ name: me.name, game: R.game, joined: XQ.ts(), ping: XQ.ts(), s: 0, c: 0, t: 0 });
+    else await ref.update({ ping: XQ.ts() });
+    const d = await ref.get({ source: 'server' }), b = Date.now();
+    const x = d.data();
+    offset = XQ.ms(x.ping) - (a + b) / 2;
+    mine = { s: x.s || 0, c: x.c || 0, t: x.t || 0 };
+  }
+
+  // ---------- 입장 ----------
+  $('name').addEventListener('keydown', e => { if (e.key === 'Enter') $('join').click(); });
+  $('join').onclick = async () => {
+    const name = $('name').value.trim().replace(/\s+/g, ' ');
+    if (!name) { $('name-msg').textContent = '이름을 써 주세요!'; return; }
+    if (!R || !R.game) { $('name-msg').textContent = '선생님이 아직 퀴즈를 열지 않았어요. 조금만 기다려요!'; return; }
+    $('join').disabled = true;
+    try {
+      me = { pid: XQ.newId(), name };
+      await syncMe(true);
+      localStorage.setItem(keyOf(), JSON.stringify(me));
+      render();
+    } catch (e) { console.error(e); me = null; $('name-msg').textContent = '입장하지 못했어요. 다시 눌러 주세요.'; }
+    $('join').disabled = false;
+  };
+
+  // ---------- 화면 그리기 (0.2초마다) ----------
+  function render() {
+    if (!roomId) return;
+    $('me').classList.toggle('hide', !me);
+    if (me) $('me').textContent = me.name + ' · ' + Q.sets[roomId].title;
+    renderTeacher();
+    if (!me && !teacher) { show('s-name'); return; }
+    if (!R || !R.game) { show('s-wait'); $('wait-title').textContent = '잠깐만요!'; $('wait-sub').textContent = '선생님이 퀴즈를 준비하고 있어요'; return; }
+    if (R.phase !== 'run' || !R.startAt) {
+      show('s-wait'); $('wait-title').textContent = teacher ? '입장을 기다리는 중' : '입장 완료!';
+      $('wait-sub').textContent = teacher ? '모두 들어오면 위의 [퀴즈 시작!]을 눌러요' : '선생님이 시작할 때까지 기다려요';
+      return;
+    }
+    const n = R.order.length, st = XQ.stage(R, now());
+    if (st.kind === 'ready') { show('s-ready'); $('count3').textContent = Math.ceil(st.left); return; }
+    if (st.kind === 'end') { show('s-end'); showEnd(); return; }
+    const qid = R.order[st.i], item = Q.find(qid);
+    const dbl = st.i >= n - Q.doubleLast ? '<span class="double">점수 2배!</span>' : '';
+    if (st.kind === 'q') {
+      const key = R.game + st.i;
+      if (key !== lastKey) {
+        lastKey = key; $('ans').value = ''; $('qmsg').textContent = ''; $('qmsg').className = 'msg';
+        $('qno').innerHTML = '문제 ' + (st.i + 1) + ' / ' + n + dbl;
+        $('qtext').textContent = item.q;
+        show('s-q');
+        $('form').classList.toggle('hide', teacher);
+        if (!teacher && !solved[qid]) setTimeout(() => $('ans').focus(), 30);
+      }
+      show('s-q');
+      if (solved[qid]) { $('ans').disabled = true; $('qmsg').textContent = '정답! 시간이 끝날 때까지 기다려요'; $('qmsg').className = 'msg ok'; }
+      else $('ans').disabled = false;
+      const left = Math.max(0, st.left), r = left / Q.seconds;
+      $('bar').style.width = (r * 100) + '%';
+      $('bar').style.background = left < 8 ? 'var(--red)' : 'var(--green)';
+      $('secs').textContent = Math.ceil(left);
+      $('secs').style.color = left < 8 ? 'var(--red)' : 'var(--ink)';
+    } else {
+      show('s-rev');
+      $('rqno').innerHTML = '문제 ' + (st.i + 1) + ' / ' + n + dbl;
+      $('rev-ans').textContent = item.a[0];
+      $('rev-me').classList.toggle('hide', teacher);
+      $('rev-score-box').classList.toggle('hide', teacher);
+      $('rev-me').textContent = solved[qid] ? '맞혔어요!' : '아쉬워요, 다음 문제에서 만회해요!';
+      $('rev-me').className = 'msg ' + (solved[qid] ? 'ok' : 'no');
+      $('rev-score').textContent = mine.s;
+      $('rev-next').textContent = (st.i + 1 >= n ? '결과 발표까지 ' : '다음 문제까지 ') + Math.ceil(st.left) + '초';
+    }
+  }
+  setInterval(render, 200);
+
+  // ---------- 답 내기 ----------
+  $('form').onsubmit = e => {
+    e.preventDefault();
+    if (!R || !me || R.phase !== 'run') return;
+    const st = XQ.stage(R, now());
+    if (st.kind !== 'q') return;
+    const qid = R.order[st.i], item = Q.find(qid), text = $('ans').value.trim();
+    if (!text || solved[qid]) return;
+    if (Q.isRight(item, text)) {
+      const mul = st.i >= R.order.length - Q.doubleLast ? 2 : 1;
+      const pts = mul * (100 + Math.round(100 * Math.max(0, 1 - st.el / Q.seconds)));
+      solved[qid] = true; localStorage.setItem(keyOf() + '_ok', JSON.stringify(solved));
+      mine.s += pts; mine.c += 1; mine.t = Math.round((mine.t + st.el) * 100) / 100;
+      XQ.room(roomId).collection('players').doc(me.pid).update({ s: mine.s, c: mine.c, t: mine.t })
+        .catch(err => console.error(err));
+      $('ans').disabled = true;
+      $('qmsg').textContent = '정답! +' + pts + '점'; $('qmsg').className = 'msg ok';
+      setTimeout(() => { if (solved[qid]) $('qmsg').textContent = '정답! 시간이 끝날 때까지 기다려요'; }, 1500);
+    } else {
+      $('qmsg').textContent = '땡! 다시 써 봐요'; $('qmsg').className = 'msg no';
+      $('ans').classList.remove('shake'); void $('ans').offsetWidth; $('ans').classList.add('shake');
+      $('ans').select();
+    }
+  };
+
+  // ---------- 끝: 모두의 점수를 받아서 등급 ----------
+  async function showEnd() {
+    if (endDone === R.game) return; endDone = R.game;
+    $('end-mine').classList.toggle('hide', teacher);
+    $('end-all').innerHTML = '';
+    await new Promise(r => setTimeout(r, 1500 + Math.random() * 1500)); // 마지막 답이 저장될 시간
+    try {
+      const q = await XQ.room(roomId).collection('players').where('game', '==', R.game).get();
+      const list = XQ.rank(q.docs.map(d => ({ id: d.id, ...d.data() })));
+      const p = me && list.find(x => x.id === me.pid);
+      if (p) {
+        $('end-tier').innerHTML = UI.tier(p.k);
+        $('end-score').textContent = p.s;
+        $('end-sub').textContent = R.order.length + '문제 중 ' + p.c + '문제 맞혔어요';
+      }
+      if (teacher) {
+        $('end-all').innerHTML = '<div class="tiers">' + Q.tiers.map((t, k) =>
+          '<div class="col" style="border-color:' + t.color + '">' + UI.tier(k, true) +
+          list.filter(x => x.k === k).map(x => '<div class="p">' + esc(x.name) + '<small>' + x.s + '점</small></div>').join('') + '</div>').join('') + '</div>' +
+          '<div class="row" style="margin-top:16px"><button class="btn small gray" onclick="location.reload()">다시 불러오기</button></div>';
+      }
+    } catch (e) { console.error(e); $('end-tier').innerHTML = '<span class="no">결과를 불러오지 못했어요</span>'; endDone = ''; }
+  }
+
+  // ---------- 선생님 ----------
+  $('t-btn').onclick = () => { $('login').classList.remove('hide'); $('t-msg').textContent = roomId ? Q.sets[roomId].title + ' 퀴즈를 진행해요' : '먼저 진행할 학년을 고른 뒤 로그인해요'; $('t-pw').focus(); };
+  $('t-cancel').onclick = () => $('login').classList.add('hide');
+  $('t-pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('t-go').click(); });
+  $('t-go').onclick = () => {
+    if (!roomId) { $('t-msg').textContent = '먼저 저학년/고학년을 골라 주세요'; return; }
+    const u = $('t-user').value.trim().toLowerCase().replace(/\s+/g, '_');
+    auth.signInWithEmailAndPassword(u + '@turtle-coding.local', $('t-pw').value)
+      .then(() => { $('t-pw').value = ''; $('login').classList.add('hide'); })
+      .catch(e => { console.error(e); $('t-msg').textContent = '이름이나 비밀번호가 맞지 않아요'; });
+  };
+  auth.onAuthStateChanged(u => {
+    teacher = !!u;
+    if (teacher) { me = null; if (!roomId) { roomId = sessionStorage.getItem('xq_room'); if (roomId) listen(); } }
+    if (teacher && roomId) { sessionStorage.setItem('xq_room', roomId); watchPlayers(); syncTeacher(); }
+    if (!teacher && tUnsub) { tUnsub(); tUnsub = null; }
+    endDone = ''; render();
+  });
+  $('t-out').onclick = () => { sessionStorage.removeItem('xq_room'); auth.signOut(); onNewGame(); };
+  // 선생님 컴퓨터 시계도 서버에 맞추기
+  async function syncTeacher() {
+    try {
+      const ref = XQ.room(roomId), a = Date.now();
+      await ref.set({ tping: XQ.ts() }, { merge: true });
+      const d = await ref.get({ source: 'server' }), b = Date.now();
+      offset = XQ.ms(d.data().tping) - (a + b) / 2;
+    } catch (e) { console.error(e); }
+  }
+  let watching = '';
+  function watchPlayers() {
+    const g = R && R.game;
+    if (!teacher || watching === g) return;
+    watching = g; if (tUnsub) tUnsub(); tUnsub = null; tPlayers = [];
+    if (!g) return;
+    tUnsub = XQ.room(roomId).collection('players').where('game', '==', g).onSnapshot(q => {
+      tPlayers = q.docs.map(d => d.data()).sort((a, b) => XQ.ms(a.joined) - XQ.ms(b.joined));
+    }, e => console.error(e));
+  }
+  function renderTeacher() {
+    $('t-panel').classList.toggle('hide', !teacher || !roomId);
+    $('t-btn').classList.toggle('hide', teacher);
+    if (!teacher || !roomId) return;
+    $('t-room').textContent = Q.sets[roomId].title;
+    const running = R && R.phase === 'run' && R.startAt;
+    const st = running ? XQ.stage(R, now()) : null;
+    $('t-state').textContent = !R || !R.game ? '· 퀴즈가 열려 있지 않아요' : '· 입장 ' + tPlayers.length + '명' +
+      (st ? (st.kind === 'end' ? ' · 끝' : st.kind === 'ready' ? ' · 곧 시작' : ' · ' + (st.i + 1) + '번 문제') : ' · 대기 중');
+    $('t-start').disabled = !R || !R.game || !!running || tPlayers.length === 0;
+    const html = (!running && R && R.game) ? tPlayers.map(p => '<span class="chip">' + esc(p.name) + '</span>').join('') : '';
+    if ($('t-names').dataset.h !== html) { $('t-names').innerHTML = html; $('t-names').dataset.h = html; }
+  }
+  $('t-open').onclick = async () => {
+    if (R && R.game && R.phase === 'run' && XQ.stage(R, now()).kind !== 'end' && !confirm('진행 중인 퀴즈를 그만두고 새로 열까요?')) return;
+    if (R && R.game && R.phase !== 'run' && !confirm('새로 열면 지금 들어온 학생들은 이름을 다시 써야 해요. 열까요?')) return;
+    await XQ.room(roomId).set({ game: 'g' + Date.now(), phase: 'lobby', order: Q.sets[roomId].list.map(x => x.id), startAt: null, tping: XQ.ts() });
+  };
+  $('t-start').onclick = async () => {
+    if (!confirm(tPlayers.length + '명으로 시작할까요? (시작 후에도 늦게 온 친구는 들어올 수 있어요)')) return;
+    await XQ.room(roomId).update({ phase: 'run', startAt: XQ.ts() });
+  };
+})();
+</script>
+</body>
+</html>
