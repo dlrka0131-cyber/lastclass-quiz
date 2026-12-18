@@ -12,8 +12,12 @@
   .slide.on { display: flex; animation: up .4s; }
   @keyframes up { from { opacity: 0; transform: translateY(20px); } }
   .no { font-family: 'POP', sans-serif; color: #9fb2cf; font-size: 2vw; margin-bottom: 1vh; }
-  .word { font-family: 'POP', sans-serif; font-size: 9vw; color: #fff; line-height: 1.05; text-shadow: 0 6px 0 rgba(0,0,0,.25); }
+  .word { font-family: 'POP', sans-serif; font-size: 6.5vw; color: #fff; line-height: 1.05; text-shadow: 0 6px 0 rgba(0,0,0,.25); }
   .word small { display: block; font-size: 2.6vw; color: var(--gold); margin-top: 1vh; }
+  .row2 { display: flex; align-items: center; gap: 3vw; margin-top: 3vh; max-width: 90vw; }
+  .pic { flex: 0 0 34vw; background: var(--cream); border-radius: 2vw; padding: 2vh 2vw; box-shadow: 0 10px 0 rgba(0,0,0,.18); }
+  .pic svg { width: 100%; height: auto; display: block; max-height: 44vh; }
+  .row2 .card { margin-top: 0; text-align: left; flex: 1; }
   .card { background: var(--cream); border-radius: 2vw; padding: 3.5vh 3.5vw; box-shadow: 0 10px 0 rgba(0,0,0,.18); max-width: 72vw; margin-top: 4vh; }
   .mean { font-size: 2.9vw; font-weight: 800; color: var(--ink); line-height: 1.5; word-break: keep-all; }
   .mean b { color: var(--red); }
@@ -34,6 +38,7 @@
 <div class="nav" id="nav"></div>
 
 <script src="ui.js"></script>
+<script src="art.js"></script>
 <script>
 // 퀴즈에 나오는 낱말 예습 (word, 읽는 법, 뜻, 기억 요령)
 const K = w => '<span class="key">' + w + '</span>';
@@ -73,6 +78,8 @@ const LOW = [
   ['블록 코딩', '엔트리 · 레고처럼', '레고처럼 <b>블록을 끼워 맞추며</b> 코딩하는 거예요. 우리가 수업에서 한 것!', '블록을 끼우면 프로그램이 돼요']
 ];
 
+const HIGH_ART = ['mouse','bug','debug','virus','vaccine','chip','binary','window','net','web','cloud','download','qr','shortcut','home','dino','algo'];
+const LOW_ART = ['mouse','mousepad','keyboard','space','enter','monitor','sound','notebook','paint','trash','password','dino','turtle','block'];
 const g = new URLSearchParams(location.search).get('g');
 const deck = document.getElementById('deck');
 let html;
@@ -80,10 +87,10 @@ if (g !== 'low' && g !== 'high') {
   html = '<section class="slide"><div class="big">코딩 낱말 <b>예습</b></div><p class="t">퀴즈 전에 낱말 뜻을 알아봐요</p>' +
     '<div class="pick"><a href="?g=low" style="background:var(--green);box-shadow:0 8px 0 #1f7049">저학년</a><a href="?g=high" style="background:var(--red);box-shadow:0 8px 0 #a8303a">고학년</a></div></section>';
 } else {
-  const L = g === 'low' ? LOW : HIGH;
+  const L = g === 'low' ? LOW : HIGH, ART_IDS = g === 'low' ? LOW_ART : HIGH_ART;
   html = '<section class="slide"><div class="big">코딩 낱말 <b>예습</b></div><p class="t">' + (g === 'low' ? '저학년' : '고학년') + ' · 낱말 ' + L.length + '개 · 퀴즈에 나와요!</p></section>' +
     L.map((x, i) => '<section class="slide"><div class="no">' + (i + 1) + ' / ' + L.length + '</div><div class="word">' + x[0] + '<small>' + x[1] + '</small></div>' +
-      '<div class="card"><div class="mean">' + x[2] + '</div><div class="tip">' + x[3] + '</div></div></section>').join('') +
+      '<div class="row2"><div class="pic">' + (ART[ART_IDS[i]] || '') + '</div><div class="card"><div class="mean">' + x[2] + '</div><div class="tip">' + x[3] + '</div></div></div></section>').join('') +
     '<section class="slide"><div class="big">예습 <b>끝!</b></div><p class="t">이제 퀴즈에서 실력을 보여 줘요</p></section>';
 }
 deck.innerHTML = html;
