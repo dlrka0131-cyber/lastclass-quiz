@@ -14,8 +14,6 @@
   .pick button:active { transform: translateY(4px); box-shadow: 0 5px 0 var(--d), 0 14px 26px rgba(0,0,0,.3); }
   .pick .low { --c: #2f9e6a; --d: #1d6b47; }
   .pick .high { --c: #e2484f; --d: #a32f37; }
-  .pick button::before { content: ''; position: absolute; top: 0; bottom: 0; left: 15%; width: 26px; background: linear-gradient(90deg, #e9a800, #ffd447 45%, #e9a800); box-shadow: 0 0 0 3px rgba(0,0,0,.06); }
-  .pick .bow { position: absolute; left: calc(15% + 13px); top: 10px; width: 78px; transform: translateX(-50%); }
   .pick b { position: relative; display: block; font-weight: normal; }
   .pick small { position: relative; display: inline-block; font-family: 'Pretendard'; font-size: 19px; font-weight: 800; margin-top: 14px; padding: 6px 18px; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--d); text-shadow: none; }
   .namebox { position: relative; max-width: 600px; margin: 10px auto 0; padding: 44px 40px 32px; overflow: hidden; }
@@ -92,8 +90,8 @@
   <!-- 1. 학년 고르기 -->
   <section id="s-pick">
     <div class="pick">
-      <button class="low" data-room="low"><svg class="bow" viewBox="0 0 80 50"><path d="M40 26 C26 4 6 6 8 20 C10 34 30 30 40 26 Z" fill="#ffd447" stroke="#c98f00" stroke-width="3"/><path d="M40 26 C54 4 74 6 72 20 C70 34 50 30 40 26 Z" fill="#ffd447" stroke="#c98f00" stroke-width="3"/><path d="M36 28 L28 48 M44 28 L52 48" stroke="#e9a800" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="26" r="8" fill="#e9a800" stroke="#c98f00" stroke-width="3"/></svg><b>저학년</b><small>1 ~ 2학년</small></button>
-      <button class="high" data-room="high"><svg class="bow" viewBox="0 0 80 50"><path d="M40 26 C26 4 6 6 8 20 C10 34 30 30 40 26 Z" fill="#ffd447" stroke="#c98f00" stroke-width="3"/><path d="M40 26 C54 4 74 6 72 20 C70 34 50 30 40 26 Z" fill="#ffd447" stroke="#c98f00" stroke-width="3"/><path d="M36 28 L28 48 M44 28 L52 48" stroke="#e9a800" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="26" r="8" fill="#e9a800" stroke="#c98f00" stroke-width="3"/></svg><b>고학년</b><small>3 ~ 6학년</small></button>
+      <button class="low" data-room="low"><b>저학년</b><small>1 ~ 2학년</small></button>
+      <button class="high" data-room="high"><b>고학년</b><small>3 ~ 6학년</small></button>
     </div>
     <div class="speed">
       <div class="sp-t pop">빨리 맞힐수록 점수가 <b>더 많아요!</b></div>
