@@ -8,7 +8,7 @@ window.QUIZ = {
     { name: '코딩 탐험가', ratio: 0.3, color: '#3aa76d' },
     { name: '코딩 새싹', ratio: 1, color: '#4a8fe0' }
   ],
-  seconds: 30,      // 문제당 시간 (다 맞혀도 이 시간이 지나야 넘어감)
+  seconds: 60,      // 문제당 시간 (다 맞혀도 이 시간이 지나야 넘어감)
   reveal: 6,        // 정답 보여 주는 시간
   ready: 5,         // 시작 전 카운트다운
   doubleLast: 3,    // 마지막 몇 문제를 2배 점수로
